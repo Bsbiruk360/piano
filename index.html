@@ -1,43 +1,127 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Playable Piano JavaScript | CodingStella</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#331608">
+    <meta name="description" content="A playable piano in your browser, built with HTML, CSS and JavaScript by Biruk Setotaw.">
+    <title>Piano · Biruk Setotaw</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        <h2>Playable PIANO</h2>
-        <div class="column volume-slider">
-          <span>Volume</span><input type="range" min="0" max="1" value="0.5" step="any">
-        </div>
-        <div class="column keys-checkbox">
-          <span>Show Keys</span><input type="checkbox" checked>
-        </div>
-      </header>
-      <ul class="piano-keys">
-        <li class="key white" data-key="a"><span>a</span></li>
-        <li class="key black" data-key="w"><span>w</span></li>
-        <li class="key white" data-key="s"><span>s</span></li>
-        <li class="key black" data-key="e"><span>e</span></li>
-        <li class="key white" data-key="d"><span>d</span></li>
-        <li class="key white" data-key="f"><span>f</span></li>
-        <li class="key black" data-key="t"><span>t</span></li>
-        <li class="key white" data-key="g"><span>g</span></li>
-        <li class="key black" data-key="y"><span>y</span></li>
-        <li class="key white" data-key="h"><span>h</span></li>
-        <li class="key black" data-key="u"><span>u</span></li>
-        <li class="key white" data-key="j"><span>j</span></li>
-        <li class="key white" data-key="k"><span>k</span></li>
-        <li class="key black" data-key="o"><span>o</span></li>
-        <li class="key white" data-key="l"><span>l</span></li>
-        <li class="key black" data-key="p"><span>p</span></li>
-        <li class="key white" data-key=";"><span>;</span></li>
-      </ul>
-    </div>
+    <main class="stage">
+      <section class="piano" aria-label="Playable piano">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </span>
+            <div class="brand-text">
+              <h1>Piano</h1>
+              <p>A playable piano in your browser, by Biruk Setotaw</p>
+            </div>
+          </div>
 
+          <div class="controls">
+            <label class="column volume-slider">
+              <span>Volume</span>
+              <input type="range" min="0" max="1" value="0.5" step="any">
+            </label>
+
+            <div class="column label-mode" role="group" aria-labelledby="labelsLabel">
+              <span id="labelsLabel">Labels</span>
+              <div class="segmented" id="labelMode">
+                <button type="button" class="seg-btn" data-label-mode="keys" aria-pressed="true">Keys</button>
+                <button type="button" class="seg-btn" data-label-mode="notes" aria-pressed="false">Notes</button>
+                <button type="button" class="seg-btn" data-label-mode="off" aria-pressed="false">Off</button>
+              </div>
+            </div>
+
+            <label class="column sustain-toggle">
+              <span>Sustain</span>
+              <input type="checkbox" id="sustainToggle" checked>
+            </label>
+
+            <div class="column octave" role="group" aria-labelledby="octaveLabel">
+              <span id="octaveLabel">Octave</span>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="octaveDown" aria-label="Down one octave" title="Down one octave">−</button>
+                <output id="octaveValue" class="octave-value" aria-label="Octave shift">0</output>
+                <button type="button" class="step-btn" id="octaveUp" aria-label="Up one octave" title="Up one octave">+</button>
+              </div>
+            </div>
+
+            <div class="column finish-picker" role="group" aria-labelledby="finishLabel">
+              <span id="finishLabel">Finish</span>
+              <div class="swatches">
+                <button type="button" class="swatch" data-finish="walnut" aria-label="Walnut finish" title="Walnut" aria-pressed="true"></button>
+                <button type="button" class="swatch" data-finish="black" aria-label="Black lacquer finish" title="Black lacquer" aria-pressed="false"></button>
+                <button type="button" class="swatch" data-finish="ivory" aria-label="Ivory finish" title="Ivory" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="performance-bar">
+          <p class="hint">
+            <span class="hint-dot" aria-hidden="true"></span>
+            Click the keys or type on your keyboard
+          </p>
+
+          <div class="transport" role="group" aria-label="Recording and songs">
+            <button type="button" class="btn" id="recordBtn">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span id="recordLabel">Record</span>
+            </button>
+            <button type="button" class="btn" id="playBtn" disabled>Play</button>
+            <button type="button" class="btn" id="clearBtn" disabled>Clear</button>
+            <select id="songSelect" class="song-select" aria-label="Play a song">
+              <option value="">Play a song…</option>
+              <option value="ode">Ode to Joy</option>
+              <option value="twinkle">Twinkle Twinkle</option>
+            </select>
+            <span id="takeInfo" class="take-info">No take yet</span>
+          </div>
+
+          <span id="liveStatus" class="sr-only" aria-live="polite"></span>
+        </div>
+
+        <div class="keyboard-frame">
+          <ul class="piano-keys">
+            <li class="key white" data-key="a" data-note="C4"><span>a</span></li>
+            <li class="key black" data-key="w" data-note="C#4"><span>w</span></li>
+            <li class="key white" data-key="s" data-note="D4"><span>s</span></li>
+            <li class="key black" data-key="e" data-note="D#4"><span>e</span></li>
+            <li class="key white" data-key="d" data-note="E4"><span>d</span></li>
+            <li class="key white" data-key="f" data-note="F4"><span>f</span></li>
+            <li class="key black" data-key="t" data-note="F#4"><span>t</span></li>
+            <li class="key white" data-key="g" data-note="G4"><span>g</span></li>
+            <li class="key black" data-key="y" data-note="G#4"><span>y</span></li>
+            <li class="key white" data-key="h" data-note="A4"><span>h</span></li>
+            <li class="key black" data-key="u" data-note="A#4"><span>u</span></li>
+            <li class="key white" data-key="j" data-note="B4"><span>j</span></li>
+            <li class="key white" data-key="k" data-note="C5"><span>k</span></li>
+            <li class="key black" data-key="o" data-note="C#5"><span>o</span></li>
+            <li class="key white" data-key="l" data-note="D5"><span>l</span></li>
+            <li class="key black" data-key="p" data-note="D#5"><span>p</span></li>
+            <li class="key white" data-key=";" data-note="E5"><span>;</span></li>
+          </ul>
+        </div>
+
+        <footer class="footer">
+          <span>Built by <strong>Biruk Setotaw</strong></span>
+          <nav aria-label="Links">
+            <a href="https://github.com/Bsbiruk360" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://portfolio.biruk-setotaw.workers.dev/" target="_blank" rel="noopener">Portfolio</a>
+          </nav>
+        </footer>
+      </section>
+    </main>
   </body>
 </html>
