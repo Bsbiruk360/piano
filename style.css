@@ -106,6 +106,152 @@ body {
   pointer-events: none;
 }
 
+/* Brass corner brackets */
+
+.ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ornaments .corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0.92;
+}
+
+.ornaments .corner::before,
+.ornaments .corner::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #85551d 0%, #f6d792 42%, #c28c38 72%, #7c4f1a 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ornaments .corner::before {
+  width: 24px;
+  height: 2px;
+}
+
+.ornaments .corner::after {
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(180deg, #85551d 0%, #f6d792 42%, #c28c38 72%, #7c4f1a 100%);
+}
+
+.ornaments .corner-tl {
+  top: 14px;
+  left: 16px;
+}
+
+.ornaments .corner-tr {
+  top: 14px;
+  right: 16px;
+}
+
+.ornaments .corner-bl {
+  bottom: 14px;
+  left: 16px;
+}
+
+.ornaments .corner-br {
+  bottom: 14px;
+  right: 16px;
+}
+
+.ornaments .corner-tl::before,
+.ornaments .corner-tr::before {
+  top: 0;
+}
+
+.ornaments .corner-bl::before,
+.ornaments .corner-br::before {
+  bottom: 0;
+}
+
+.ornaments .corner-tl::before,
+.ornaments .corner-tl::after,
+.ornaments .corner-bl::before,
+.ornaments .corner-bl::after {
+  left: 0;
+}
+
+.ornaments .corner-tr::before,
+.ornaments .corner-tr::after,
+.ornaments .corner-br::before,
+.ornaments .corner-br::after {
+  right: 0;
+}
+
+.ornaments .corner-tl::after,
+.ornaments .corner-tr::after {
+  top: 0;
+}
+
+.ornaments .corner-bl::after,
+.ornaments .corner-br::after {
+  bottom: 0;
+}
+
+/* Engraved brass nameplate on the fallboard */
+
+.fallboard {
+  display: flex;
+  justify-content: center;
+  margin-top: 9px;
+}
+
+.nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 16px 4px;
+  border: 1px solid #5f3d12;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fbe7b4 0%, #e3b55f 38%, #c18b36 72%, #9a6a24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 228, 0.8),
+    inset 0 -2px 2px rgba(96, 56, 14, 0.55),
+    0 2px 0 #2a1507,
+    0 4px 8px rgba(0, 0, 0, 0.4);
+  color: #3a1f08;
+}
+
+.nameplate-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.76rem, 1vw, 0.9rem);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 246, 220, 0.7);
+}
+
+.nameplate-screw {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3cf 0%, #b98532 52%, #5c3a12 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.nameplate-screw::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: rgba(70, 40, 10, 0.75);
+  transform: rotate(-32deg);
+}
+
 /* Header */
 
 .topbar {
@@ -603,7 +749,7 @@ body {
 /* Keyboard */
 
 .keyboard-frame {
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 14px clamp(12px, 1.6vw, 20px) clamp(18px, 2vw, 24px);
   border-radius: 16px;
   border: 1px solid rgba(255, 217, 160, 0.1);
@@ -797,6 +943,69 @@ body {
 .footer a:hover {
   color: #fff3d6;
   border-bottom-color: rgba(255, 227, 176, 0.6);
+}
+
+/* Ornamental brass pedals peeking out under the cabinet */
+
+.pedals {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pedals span {
+  width: 25px;
+  height: 27px;
+  border: 1px solid #3a2108;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #6f4614 0%, #c9933d 26%, #fbe7b0 46%, #d09a44 64%, #7a4f18 86%, #4a2c0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 228, 0.65),
+    inset 0 -3px 4px rgba(40, 20, 4, 0.55),
+    0 5px 9px rgba(24, 12, 4, 0.55);
+  transform: perspective(70px) rotateX(10deg);
+  transform-origin: top center;
+}
+
+/* Floating music notes on user key presses */
+
+.floating-note {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  font-size: 24px;
+  line-height: 1;
+  color: #d9921f;
+  text-shadow:
+    0 1px 0 rgba(255, 244, 213, 0.7),
+    0 1px 3px rgba(66, 32, 6, 0.8),
+    0 0 8px rgba(255, 208, 120, 0.45);
+  transform: translate(-50%, -50%);
+  animation: float-note 780ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes float-note {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 84px)) scale(0.95) rotate(var(--rot, 0deg));
+  }
 }
 
 /* ============================================================
@@ -996,6 +1205,20 @@ body[data-finish="ivory"] .footer a:hover {
     border-radius: 24px 24px 16px 16px;
   }
 
+  .ornaments,
+  .pedals {
+    display: none;
+  }
+
+  .fallboard {
+    margin-top: 8px;
+  }
+
+  .nameplate {
+    gap: 9px;
+    padding: 2px 12px 3px;
+  }
+
   .topbar {
     gap: 12px;
   }
@@ -1155,7 +1378,7 @@ body[data-finish="ivory"] .footer a:hover {
   }
 
   .keyboard-frame {
-    margin-top: 10px;
+    margin-top: 8px;
     padding: 12px 10px 16px;
     border-radius: 12px;
   }
@@ -1200,6 +1423,35 @@ body[data-finish="ivory"] .footer a:hover {
 
   .stage {
     max-width: 1120px;
+  }
+
+  .fallboard {
+    margin-top: 6px;
+  }
+
+  .nameplate {
+    padding: 2px 14px 3px;
+  }
+
+  .performance-bar {
+    margin-top: 10px;
+  }
+
+  .keyboard-frame {
+    margin-top: 7px;
+  }
+
+  .footer {
+    margin-top: 16px;
+    padding-top: 13px;
+  }
+
+  .pedals {
+    bottom: -20px;
+  }
+
+  .pedals span {
+    height: 25px;
   }
 }
 

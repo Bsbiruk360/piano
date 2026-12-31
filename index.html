@@ -13,6 +13,13 @@
   <body>
     <main class="stage">
       <section class="piano" aria-label="Playable piano">
+        <div class="ornaments" aria-hidden="true">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+        </div>
+
         <header class="topbar">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">
@@ -92,6 +99,14 @@
           <span id="liveStatus" class="sr-only" aria-live="polite"></span>
         </div>
 
+        <div class="fallboard" aria-hidden="true">
+          <div class="nameplate">
+            <span class="nameplate-screw"></span>
+            <span class="nameplate-text">Biruk Setotaw</span>
+            <span class="nameplate-screw"></span>
+          </div>
+        </div>
+
         <div class="keyboard-frame">
           <ul class="piano-keys">
             <li class="key white" data-key="a" data-note="C4"><span>a</span></li>
@@ -121,6 +136,12 @@
             <a href="https://portfolio.biruk-setotaw.workers.dev/" target="_blank" rel="noopener">Portfolio</a>
           </nav>
         </footer>
+
+        <div class="pedals" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </section>
     </main>
   </body>

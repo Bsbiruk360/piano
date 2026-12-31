@@ -219,6 +219,42 @@ const dampVoicesFor = (key) => {
   });
 };
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const FLOATING_GLYPHS = ["♪", "♫", "♩", "♬"];
+const floatingNotes = new Set();
+
+const launchFloatingNote = (keyEl) => {
+  if (!keyEl || prefersReducedMotion.matches) return;
+
+  while (floatingNotes.size >= 14) {
+    const oldest = floatingNotes.values().next().value;
+    oldest.remove();
+    floatingNotes.delete(oldest);
+  }
+
+  const rect = keyEl.getBoundingClientRect();
+  const note = document.createElement("span");
+  note.className = "floating-note";
+  note.setAttribute("aria-hidden", "true");
+  note.textContent = FLOATING_GLYPHS[Math.floor(Math.random() * FLOATING_GLYPHS.length)];
+  note.style.left = `${rect.left + rect.width / 2 + (Math.random() - 0.5) * rect.width * 0.3}px`;
+  note.style.top = `${rect.top + rect.height * 0.58}px`;
+  note.style.fontSize = `${20 + Math.random() * 8}px`;
+  note.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
+  note.style.setProperty("--rot", `${(Math.random() - 0.5) * 30}deg`);
+
+  document.body.appendChild(note);
+  floatingNotes.add(note);
+
+  const cleanup = () => {
+    note.remove();
+    floatingNotes.delete(note);
+  };
+
+  note.addEventListener("animationend", cleanup, { once: true });
+  setTimeout(cleanup, 1100);
+};
+
 const playTune = (key, options = {}) => {
   const sample = notes[key];
   if (!sample) return;
@@ -258,6 +294,7 @@ const playTune = (key, options = {}) => {
       () => visibleKey.classList.remove("active"),
       options.visualMs || 150
     );
+    if (options.record) launchFloatingNote(visibleKey);
   }
 };
 
